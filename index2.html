@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>位置情報取得（学習用）</title>
+</head>
+<body>
+  <h2>位置情報取得（学習目的）</h2>
+  <p>
+    このページでは学習目的で位置情報（緯度・経度）を取得します。<br>
+    ブラウザの許可が必要です。
+  </p>
+  <button onclick="getLocation()">位置情報を許可する</button>
+
+  <script>
+    function getLocation() {
+      if (!navigator.geolocation) {
+        alert("このブラウザは位置情報に対応していません");
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const data = {
+            lat: pos.coords.latitude,
+            lon: pos.coords.longitude,
+            accuracy: pos.coords.accuracy
+          };
+
+          fetch("/location", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+          })
+          .then(() => alert("位置情報を送信しました（学習用）"));
+        },
+        err => {
+          alert("許可されませんでした");
+        }
+      );
+    }
+  </script>
+</body>
+</html>
